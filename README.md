@@ -6,15 +6,21 @@
 
 [Leer en español](README.es.md)
 
-**Before**
+**YouTube, before**
 
 <img src="docs/youtube-before-en.jpg" alt="YouTube home page with large thumbnails and a row of Shorts">
 
-**After**
+**YouTube, after**
 
 <img src="docs/youtube-after-en.jpg" alt="The same page with the extension: no Shorts, and the videos are a list with channel, title and duration">
 
 *Real screenshots of the same YouTube page, signed out. The second one has "Hide Shorts" and "Hide thumbnails" turned on.*
+
+| Instagram, before | Instagram, after |
+|---|---|
+| <img src="docs/instagram-before-en.jpg" alt="A public Instagram profile with photos and reels mixed in the grid"> | <img src="docs/instagram-after-en.jpg" alt="The same profile with the extension: only photos and carousels are left"> |
+
+*Real screenshots of the same public profile, signed out. The second one has "Hide Reels" turned on.*
 
 ## What it does
 
