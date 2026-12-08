@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "description": "__MSG_extensionDescription__",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "background": { "service_worker": "src/background.js" },
+  "action": { "default_popup": "popup/popup.html" },
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "youtube-shorts", "enabled": true, "path": "rules/youtube-shorts.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["src/platforms.js", "src/shorts-url.js", "src/youtube.js"],
+      "css": ["src/youtube.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

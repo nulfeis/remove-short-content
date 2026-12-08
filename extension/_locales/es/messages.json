@@ -1,0 +1,12 @@
+{
+  "extensionName": { "message": "Remove Short Content" },
+  "extensionDescription": { "message": "Recupera tu atención: elimina los Shorts y otras distracciones de YouTube." },
+  "comingSoon": { "message": "Próximamente" },
+  "platformYoutube": { "message": "YouTube" },
+  "platformInstagram": { "message": "Instagram" },
+  "youtubeShorts": { "message": "Ocultar Shorts" },
+  "youtubeThumbnails": { "message": "Ocultar miniaturas" },
+  "youtubeHomeFeed": { "message": "Ocultar feed de inicio" },
+  "youtubeRelated": { "message": "Ocultar recomendados" },
+  "youtubeComments": { "message": "Ocultar comentarios" }
+}

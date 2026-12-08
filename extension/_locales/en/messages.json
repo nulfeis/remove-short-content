@@ -1,0 +1,12 @@
+{
+  "extensionName": { "message": "Remove Short Content" },
+  "extensionDescription": { "message": "Take back your attention: removes Shorts and other distractions from YouTube." },
+  "comingSoon": { "message": "Coming soon" },
+  "platformYoutube": { "message": "YouTube" },
+  "platformInstagram": { "message": "Instagram" },
+  "youtubeShorts": { "message": "Hide Shorts" },
+  "youtubeThumbnails": { "message": "Hide thumbnails" },
+  "youtubeHomeFeed": { "message": "Hide home feed" },
+  "youtubeRelated": { "message": "Hide related videos" },
+  "youtubeComments": { "message": "Hide comments" }
+}
