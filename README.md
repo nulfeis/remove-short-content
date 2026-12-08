@@ -12,12 +12,12 @@
 
 Shorts disappear from the home page, search, channels, the side menu and recommendations. If someone sends you a link to a Short, it opens in the regular player: you can watch that one video, without the endless scroll.
 
-Click the extension icon to choose what to hide. Changes apply immediately. The gear has a dark mode.
+Click the extension icon to choose what to hide. Changes apply immediately. The gear has dark mode and the language, English or Spanish.
 
 | Option | Default | Effect |
 |---|---|---|
 | Hide Shorts | On | Hides Shorts and opens their links in the regular player |
-| Hide thumbnails | Off | Hides the images but keeps titles and channels |
+| Hide thumbnails | Off | Turns videos into a list with channel, title and duration |
 | Hide home feed | Off | Hides the videos on the home page |
 | Hide related videos | Off | Hides the recommendations next to a video |
 | Hide comments | Off | Hides the comments on a video |

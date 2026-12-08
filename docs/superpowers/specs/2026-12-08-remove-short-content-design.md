@@ -23,7 +23,7 @@ desactivar opciones.
 | Clave | Opción | Por defecto | Efecto |
 |---|---|---|---|
 | `youtube.shorts` | Ocultar Shorts | ON | Oculta Shorts y redirige sus enlaces |
-| `youtube.thumbnails` | Ocultar miniaturas | OFF | Oculta la imagen; conserva título y canal |
+| `youtube.thumbnails` | Ocultar miniaturas | OFF | Convierte los videos en una lista con canal, título y duración |
 | `youtube.homeFeed` | Ocultar feed de inicio | OFF | Oculta los videos de la página de inicio |
 | `youtube.related` | Ocultar recomendados | OFF | Oculta los recomendados junto al video |
 | `youtube.comments` | Ocultar comentarios | OFF | Oculta los comentarios del video |
@@ -94,8 +94,8 @@ analítica, servidores ni código remoto.
 
 ## Idioma
 
-Popup en español e inglés según el idioma del navegador, con inglés como
-respaldo. README en inglés y español.
+Popup en español e inglés. Empieza con el idioma del navegador, con inglés como
+respaldo, y se puede cambiar en el engranaje. README en inglés y español.
 
 ## Instalación
 

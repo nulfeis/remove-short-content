@@ -125,6 +125,10 @@ label {
   padding: 0 14px;
 }
 
+#settings label + label {
+  border-top: 1px solid var(--edge);
+}
+
 summary {
   display: flex;
   align-items: center;
@@ -206,12 +210,12 @@ input:checked::before {
   translate: 16px;
 }
 
-/* The theme is not something hidden, so its switch is not orange. */
-#dark:checked {
+/* These do not hide anything, so their switches are not orange. */
+#settings input:checked {
   background: var(--ink);
 }
 
-#dark:checked::before {
+#settings input:checked::before {
   background: var(--card);
 }
 

@@ -140,6 +140,8 @@ try {
   check('the gear opens the settings', await popup.run(`document.querySelector('#settings').matches(':popover-open')`));
   await popup.run(`document.querySelector('#dark').click()`);
   check('dark mode applies', await popup.until(`${ground} !== '${light}'`, 3000));
+  await popup.run(`document.querySelector('#english').click()`);
+  check('the popup changes to Spanish', await popup.until(`${summary} === '1 de 5 ocultos'`, 3000));
 
   const search = await browser.open(SEARCH);
   await expectHidden(search, 'search results', SHORT);
@@ -213,6 +215,20 @@ try {
     check(`${key}: returns`, await page.until(`${visible(selector)} > 0`, 5000));
   }
 
+  const videos = await browser.open('https://www.youtube.com/@MrBeast/videos');
+  const CARD = 'ytd-rich-item-renderer:has(yt-lockup-view-model)';
+  const cards = `[...document.querySelectorAll('${CARD}')].slice(0, 6).map((e) => e.getBoundingClientRect())`;
+  const columns = `new Set(${cards}.map((r) => Math.round(r.x))).size`;
+  await videos.until(`${count(CARD)} > 5 && ${columns} > 1`);
+  const before = await videos.run(`${cards}[0].height`);
+  await browser.toggle('youtube.thumbnails');
+  check('without thumbnails, videos are a list', await videos.until(`${columns} === 1`, 5000));
+  const after = await videos.run(`${cards}[0].height`);
+  check('without thumbnails, cards shrink', after > 0 && after < before / 2, `${before} -> ${after}`);
+  check('without thumbnails, durations stay', await videos.until(`${visible(`${CARD} badge-shape`)} > 5`, 5000));
+  check('without thumbnails, the player stays', (await watch.run(visible('#movie_player'))) === 1);
+  await browser.toggle('youtube.thumbnails');
+
   if (process.env.SCREENSHOT) await browser.popup.screenshot(`${process.env.SCREENSHOT}-popup.png`);
 
   await browser.toggle('youtube.comments');
@@ -223,7 +239,9 @@ try {
     `[...document.querySelectorAll('#platforms input:checked')].map((i) => i.name).join()`,
   );
   check('settings survive a restart', state === 'youtube.shorts,youtube.comments', state);
-  check('the counter survives a restart', (await browser.popup.run(summary)) === '2 of 5 hidden');
+  check('the counter survives a restart', (await browser.popup.run(summary)) === '2 de 5 ocultos');
+  check('the language survives a restart', (await browser.popup.run(`document.documentElement.lang`)) === 'es');
+  await browser.popup.run(`document.querySelector('#english').click()`);
   check('dark mode survives a restart', (await browser.popup.run(ground)) !== light);
   for (const key of ['youtube.thumbnails', 'youtube.homeFeed', 'youtube.related']) await browser.toggle(key);
   check('popup says when everything is hidden', await browser.popup.until(`${summary} === 'All quiet'`, 3000));

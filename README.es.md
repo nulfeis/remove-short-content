@@ -12,12 +12,12 @@
 
 Los Shorts desaparecen del inicio, la búsqueda, los canales, el menú lateral y las recomendaciones. Si alguien te envía un enlace a un Short, se abre en el reproductor normal: puedes ver ese video, sin el scroll infinito.
 
-Haz clic en el ícono de la extensión para elegir qué ocultar. Los cambios se aplican al instante. En el engranaje puedes activar el modo oscuro.
+Haz clic en el ícono de la extensión para elegir qué ocultar. Los cambios se aplican al instante. En el engranaje puedes activar el modo oscuro y elegir el idioma, español o inglés.
 
 | Opción | Por defecto | Efecto |
 |---|---|---|
 | Ocultar Shorts | Activada | Oculta los Shorts y abre sus enlaces en el reproductor normal |
-| Ocultar miniaturas | Desactivada | Oculta las imágenes, pero deja los títulos y canales |
+| Ocultar miniaturas | Desactivada | Convierte los videos en una lista con canal, título y duración |
 | Ocultar feed de inicio | Desactivada | Oculta los videos de la página de inicio |
 | Ocultar recomendados | Desactivada | Oculta las recomendaciones junto a un video |
 | Ocultar comentarios | Desactivada | Oculta los comentarios de un video |

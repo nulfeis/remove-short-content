@@ -19,12 +19,106 @@ html:not([data-rsc-shorts='off']) :is(
   display: none !important;
 }
 
-/* Thumbnails: the space stays so the layout and the click area do not change. */
-html[data-rsc-thumbnails='on'] :is(ytd-thumbnail, yt-thumbnail-view-model) img {
-  visibility: hidden !important;
-}
-html[data-rsc-thumbnails='on'] ytd-video-preview {
+/* Thumbnails: every video becomes a row with its channel, title and duration.
+   The duration lives inside the thumbnail, so the thumbnail is not removed: it
+   is reduced to its badges and moved to the end of the row. The player has a
+   ytd-thumbnail of its own, which must not change. */
+html[data-rsc-thumbnails='on'] :is(
+  yt-thumbnail-view-model > :not(yt-thumbnail-bottom-overlay-view-model, yt-thumbnail-overlay-badge-view-model),
+  yt-thumbnail-bottom-overlay-view-model > :not(:has(badge-shape)),
+  yt-collections-stack > div > :not(yt-thumbnail-view-model),
+  ytd-thumbnail:not(.player-container-background-image) :is(yt-image, #mouseover-overlay, #hover-overlays),
+  ytd-thumbnail #overlays > :not(ytd-thumbnail-overlay-time-status-renderer),
+  yt-lockup-view-model yt-touch-feedback-shape,
+  ytd-video-preview
+) {
   display: none !important;
+}
+
+html[data-rsc-thumbnails='on'] :is(
+  yt-thumbnail-view-model,
+  yt-collection-thumbnail-view-model,
+  yt-thumbnail-bottom-overlay-view-model,
+  yt-thumbnail-overlay-badge-view-model,
+  ytd-thumbnail:not(.player-container-background-image),
+  ytd-thumbnail a#thumbnail,
+  ytd-thumbnail-overlay-time-status-renderer
+) {
+  position: static !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+html[data-rsc-thumbnails='on'] :is(yt-thumbnail-view-model, ytd-thumbnail:not(.player-container-background-image))::before {
+  display: none !important;
+}
+
+/* YouTube waits for the image to load before showing these badges. */
+html[data-rsc-thumbnails='on'] ytd-thumbnail #overlays {
+  display: block !important;
+}
+
+html[data-rsc-thumbnails='on'] yt-lockup-view-model > div {
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  height: auto !important;
+}
+html[data-rsc-thumbnails='on'] yt-lockup-view-model > div > :has(> yt-lockup-metadata-view-model) {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+html[data-rsc-thumbnails='on'] :is(
+  a:has(> yt-thumbnail-view-model, > yt-collection-thumbnail-view-model),
+  ytd-video-renderer ytd-thumbnail
+) {
+  order: 1;
+  display: flex !important;
+  flex: none !important;
+  justify-content: flex-end !important;
+  width: 84px !important;
+  max-width: none !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+}
+
+/* Cards in carousels and playlist grids are too narrow for a row: the badge goes below. */
+html[data-rsc-thumbnails='on'] :is(yt-horizontal-list-renderer, ytd-grid-renderer) yt-lockup-view-model > div {
+  flex-direction: column !important;
+}
+html[data-rsc-thumbnails='on'] :is(yt-horizontal-list-renderer, ytd-grid-renderer) a:has(> yt-thumbnail-view-model, > yt-collection-thumbnail-view-model) {
+  width: auto !important;
+  margin-top: 6px;
+}
+html[data-rsc-thumbnails='on'] :is(yt-horizontal-list-renderer, ytd-grid-renderer) yt-lockup-view-model > div > :has(> yt-lockup-metadata-view-model) {
+  flex: none !important;
+  width: 100%;
+}
+
+html[data-rsc-thumbnails='on'] ytd-playlist-panel-video-renderer #thumbnail-container {
+  order: 1;
+  flex: none !important;
+  width: auto !important;
+  height: auto !important;
+  padding-top: 6px;
+}
+html[data-rsc-thumbnails='on'] ytd-playlist-panel-video-renderer ytd-thumbnail {
+  transform: none !important; /* YouTube centers the image with it. */
+}
+
+/* YouTube includes the channel picture next to a video, but hides it. */
+html[data-rsc-thumbnails='on'] #related .ytLockupMetadataViewModelAvatar {
+  display: block !important;
+}
+
+html[data-rsc-thumbnails='on'] :is(ytd-rich-grid-renderer, ytd-rich-shelf-renderer) {
+  --ytd-rich-grid-items-per-row: 1 !important;
+}
+html[data-rsc-thumbnails='on'] ytd-rich-item-renderer {
+  width: 100% !important;
+  margin: 0 0 20px !important;
 }
 
 html[data-rsc-home-feed='on'] ytd-browse[page-subtype='home'] ytd-rich-grid-renderer,

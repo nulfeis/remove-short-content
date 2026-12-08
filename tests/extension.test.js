@@ -69,7 +69,9 @@ test('both languages translate every text', () => {
   assert.deepEqual(Object.keys(en).toSorted(), Object.keys(es).toSorted());
   const used = RSC.platforms.flatMap((p) => [p.nameKey, ...p.options.flatMap((o) => [o.labelKey, o.noteKey])]);
   const popup = readFileSync(path('popup/popup.js'), 'utf8');
-  for (const [, key] of popup.matchAll(/\btext\('(\w+)'/g)) used.push(key);
+  for (const [, key] of popup.matchAll(/\b(?:text\(|translated\('\w+', )'(\w+)'/g)) used.push(key);
+  const html = readFileSync(path('popup/popup.html'), 'utf8');
+  for (const [, key] of html.matchAll(/data-(?:text|label)="(\w+)"/g)) used.push(key);
   for (const key of [...used, 'extensionName', 'extensionDescription']) {
     assert.ok(en[key]?.message && es[key]?.message, key);
   }
