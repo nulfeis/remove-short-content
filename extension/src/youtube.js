@@ -1,10 +1,25 @@
 (() => {
   const PREFIX = 'youtube.';
+  const OPEN_TIMEOUT_MS = 8000;
   let settings = null; // Unknown until storage answers.
+  let routerReady = false;
+  let openTimer;
 
-  function redirectIfShort() {
-    const target = settings?.['youtube.shorts'] && RSC.shortsToWatch(location.href);
-    if (target) location.replace(target);
+  // youtube-page.js handles this event. If YouTube does not react, the home
+  // page is a safe place to land: never the Shorts feed.
+  function goHomeIfStuck(ms) {
+    clearTimeout(openTimer);
+    openTimer = setTimeout(() => location.replace('/'), ms);
+  }
+
+  function openVideo(videoId) {
+    goHomeIfStuck(OPEN_TIMEOUT_MS);
+    document.dispatchEvent(new CustomEvent('rsc-open-video', { detail: videoId }));
+  }
+
+  function leaveShort() {
+    const videoId = routerReady && settings?.['youtube.shorts'] && RSC.shortsId(location.href);
+    if (videoId) openVideo(videoId);
   }
 
   // youtube.homeFeed -> <html data-rsc-home-feed="on|off">, which youtube.css reads.
@@ -15,7 +30,7 @@
       const dataKey = `rsc${name[0].toUpperCase()}${name.slice(1)}`;
       document.documentElement.dataset[dataKey] = enabled ? 'on' : 'off';
     }
-    redirectIfShort();
+    leaveShort();
   }
 
   async function refresh() {
@@ -47,17 +62,33 @@
     (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element && event.target.closest('a[href]');
-      const target = link && settings?.['youtube.shorts'] && RSC.shortsToWatch(link.href);
-      if (!target) return;
+      const videoId = link && settings?.['youtube.shorts'] && RSC.shortsId(link.href);
+      if (!videoId) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      location.assign(target);
+      openVideo(videoId);
     },
     true,
   );
 
-  // Covers internal navigations that did not start with a click on a link.
-  document.addEventListener('yt-navigate-finish', redirectIfShort);
+  // Going back to a Short would open its video again, so skip that entry.
+  window.addEventListener(
+    'popstate',
+    (event) => {
+      if (!settings?.['youtube.shorts'] || !RSC.shortsId(location.href)) return;
+      event.stopImmediatePropagation();
+      goHomeIfStuck(1000); // There may be nothing further back.
+      history.back();
+    },
+    true,
+  );
+
+  // Fires after the first load and after every internal navigation.
+  document.addEventListener('yt-navigate-finish', () => {
+    routerReady = true;
+    clearTimeout(openTimer);
+    leaveShort();
+  });
 
   chrome.storage.onChanged.addListener((_changes, area) => {
     if (area === 'local') refresh();

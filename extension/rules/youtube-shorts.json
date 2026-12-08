@@ -4,10 +4,19 @@
     "priority": 1,
     "action": {
       "type": "redirect",
-      "redirect": { "regexSubstitution": "https://www.youtube.com/watch?v=\\1" }
+      "redirect": { "regexSubstitution": "https://www.youtube.com/watch?v=\\1&app=desktop" }
     },
     "condition": {
       "regexFilter": "^https://www\\.youtube\\.com/shorts/([A-Za-z0-9_-]{11})/?(?:[?#].*)?$",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": { "type": "allow" },
+    "condition": {
+      "regexFilter": "^https://www\\.youtube\\.com/shorts/[^?#]+\\?(?:[^#]*&)?app=desktop(?:[&#]|$)",
       "resourceTypes": ["main_frame"]
     }
   }

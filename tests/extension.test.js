@@ -13,7 +13,7 @@ test('every file named in the manifest exists', () => {
   const files = [
     m.background.service_worker,
     m.action.default_popup,
-    ...m.content_scripts.flatMap((c) => [...c.js, ...c.css]),
+    ...m.content_scripts.flatMap((c) => [...c.js, ...(c.css ?? [])]),
     ...m.declarative_net_request.rule_resources.map((r) => r.path),
   ];
   for (const file of files) assert.ok(existsSync(path(file)), file);
@@ -25,7 +25,7 @@ test('the extension only has access to YouTube', () => {
   assert.deepEqual(m.permissions.toSorted(), ['declarativeNetRequestWithHostAccess', 'storage']);
 });
 
-test('the network rule agrees with the URL conversion', () => {
+test('the redirect rule finds the same video ID as the scripts', () => {
   const [rule] = json('rules/youtube-shorts.json');
   const regex = new RegExp(rule.condition.regexFilter);
   const base = 'https://www.youtube.com';
@@ -38,10 +38,21 @@ test('the network rule agrees with the URL conversion', () => {
     `${base}/@channel/shorts`,
     `${base}/watch?v=abc_DEF-123`,
   ]) {
-    const id = url.match(regex)?.[1];
-    const target = id ? rule.action.redirect.regexSubstitution.replace('\\1', id) : null;
-    assert.equal(target, RSC.shortsToWatch(url), url);
+    assert.equal(url.match(regex)?.[1] ?? null, RSC.shortsId(url), url);
   }
+});
+
+test('a Short that YouTube sends back is not redirected again', () => {
+  const [redirect, allow] = json('rules/youtube-shorts.json');
+  assert.match(redirect.action.redirect.regexSubstitution, /&app=desktop$/);
+  assert.equal(allow.action.type, 'allow');
+  assert.ok(allow.priority > redirect.priority);
+  const regex = new RegExp(allow.condition.regexFilter);
+  const short = 'https://www.youtube.com/shorts/abc_DEF-123';
+  assert.match(`${short}?app=desktop`, regex);
+  assert.match(`${short}?feature=share&app=desktop`, regex);
+  assert.doesNotMatch(short, regex);
+  assert.doesNotMatch(`${short}?feature=share`, regex);
 });
 
 test('both languages translate every text', () => {

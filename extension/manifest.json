@@ -20,6 +20,12 @@
       "js": ["src/platforms.js", "src/shorts-url.js", "src/youtube.js"],
       "css": ["src/youtube.css"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["src/youtube-page.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ]
 }

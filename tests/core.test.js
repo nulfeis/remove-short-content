@@ -5,7 +5,6 @@ import '../extension/src/shorts-url.js';
 
 const { RSC } = globalThis;
 const ID = 'abc_DEF-123';
-const WATCH = `https://www.youtube.com/watch?v=${ID}`;
 
 test('only Shorts is hidden by default', () => {
   assert.deepEqual(RSC.defaults(), {
@@ -29,22 +28,22 @@ test('defaults are used when storage fails', async () => {
   assert.deepEqual(await RSC.loadSettings(storage), RSC.defaults());
 });
 
-test('Shorts URLs become watch URLs', () => {
+test('Shorts URLs give their video ID', () => {
   for (const url of [
     `https://www.youtube.com/shorts/${ID}`,
     `https://www.youtube.com/shorts/${ID}/`,
     `https://www.youtube.com/shorts/${ID}?feature=share`,
     `/shorts/${ID}`,
-  ]) assert.equal(RSC.shortsToWatch(url), WATCH, url);
+  ]) assert.equal(RSC.shortsId(url), ID, url);
 });
 
-test('other URLs are left alone', () => {
+test('other URLs give no ID', () => {
   for (const url of [
-    WATCH,
+    `https://www.youtube.com/watch?v=${ID}`,
     'https://www.youtube.com/shorts/',
     'https://www.youtube.com/shorts/too-short',
     'https://www.youtube.com/@channel/shorts',
     `https://example.com/shorts/${ID}`,
     'http://[',
-  ]) assert.equal(RSC.shortsToWatch(url), null, url);
+  ]) assert.equal(RSC.shortsId(url), null, url);
 });

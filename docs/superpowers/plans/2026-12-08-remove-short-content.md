@@ -24,6 +24,15 @@
 
 Observed on live, signed-out YouTube on 2026-12-08: `ytd-rich-shelf-renderer[is-shorts]` (home), `grid-shelf-view-model` with `ytm-shorts-lockup-view-model` (search), `yt-tab-shape[tab-title="Shorts"]` (channel), `a[title="Shorts"]` (side menu). The search chip has no identifying attribute, so it is matched by text. `ytd-reel-shelf-renderer`, the mini guide and the older `ytd-*-video-renderer` selectors cover layouts not seen in that session.
 
+## Changes made during implementation
+
+The code blocks below are the original plan. The repository is the source of truth. Checks on live YouTube led to these changes:
+
+- Some sessions answer `/watch` with a redirect back to the Short, which caused a redirect loop. The redirect now adds `app=desktop`, a second rule lets the returned URL through, and `extension/src/youtube-page.js` opens the video with YouTube's internal navigation.
+- `RSC.shortsToWatch` became `RSC.shortsId`, because callers need the ID.
+- The back button skips Shorts.
+- The compact side menu is matched through its link.
+
 ---
 
 ### Task 1: Settings registry and URL conversion

@@ -144,8 +144,23 @@ try {
 
   const direct = await browser.open(`https://www.youtube.com${short}`);
   await expectPlayer(direct, 'direct link opens the regular player', short);
+  // In some sessions YouTube answers /watch with a redirect back to the Short,
+  // keeping app=desktop. Opening that URL reproduces it in any session.
+  const returned = await browser.open('https://www.youtube.com/');
+  await returned.until(`${count('ytd-app')} > 0`);
+  await returned.goto(`https://www.youtube.com${short}?app=desktop`);
+  await expectPlayer(returned, 'a Short sent back by YouTube opens the regular player', short);
+  await sleep(2000);
+  await returned.run('history.back()');
+  await sleep(4000);
+  const path = await returned.run('location.pathname');
+  const atHome = await returned.run(`${visible('ytd-browse[page-subtype="home"]')} > 0`);
+  check('going back shows the home page', path === '/' && atHome, `${path}, home visible: ${atHome}`);
   await search.run(`document.querySelector(${JSON.stringify(SHORT)}).click()`);
   await expectPlayer(search, 'internal link opens the regular player', short);
+
+  await sleep(9000);
+  check('the player stays open', await search.run(`location.pathname === '/watch'`));
 
   await search.goto(SEARCH);
   await search.until(`${count(SHORT)} > 0`);

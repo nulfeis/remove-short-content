@@ -38,6 +38,11 @@ canales (incluida su pestaña), menú lateral y recomendados.
 
 - Con Shorts ocultos, `/shorts/ID` abre `/watch?v=ID`, tanto en una carga
   directa como en la navegación interna de YouTube.
+- En algunas sesiones YouTube responde a `/watch` devolviendo el Short. La
+  redirección agrega `app=desktop`, que se conserva en esa respuesta, para
+  reconocerla y no entrar en un bucle. En ese caso el video se abre con la
+  navegación interna de YouTube. Si esta no responde, se va al inicio.
+- El botón "Atrás" omite los Shorts del historial.
 - Con la opción desactivada, los Shorts funcionan como en YouTube sin extensión.
 - Los cambios se aplican con un clic, sin confirmación, y llegan a las pestañas
   de YouTube abiertas sin recargarlas.
@@ -52,10 +57,11 @@ que se carga en el navegador vive en `extension/`.
 |---|---|
 | `manifest.json` | Permisos y registro de las piezas |
 | Registro de plataformas | Lista única de plataformas, opciones y valores por defecto |
-| Conversión de URLs | Función pura: URL de Short a URL de video, o `null` |
+| Lectura de URLs | Función pura: URL de Short a ID de video, o `null` |
 | Reglas de red | Redirección de cargas directas mediante `declarativeNetRequest` |
 | Service worker | Activa o desactiva las reglas según `youtube.shorts` |
 | Content script | Refleja preferencias en `<html>` y gestiona la navegación interna |
+| Script de página | Abre un video con la navegación interna de YouTube |
 | CSS de YouTube | Oculta elementos según los atributos de `<html>` |
 | Popup | Genera la interfaz desde el registro y guarda las preferencias |
 
@@ -101,7 +107,7 @@ navegador. Para actualizarla hay que obtener los archivos nuevos y pulsar
 
 ## Pruebas y criterios de aceptación
 
-- Tests con `node:test` para la conversión de URLs y los valores por defecto.
+- Tests con `node:test` para la lectura de URLs, las reglas de red y los valores por defecto.
 - La extensión carga sin errores en un navegador Chromium.
 - En YouTube real no aparecen Shorts en las zonas indicadas. Las zonas que
   exijan iniciar sesión las comprueba el usuario si no hay una sesión de prueba.
