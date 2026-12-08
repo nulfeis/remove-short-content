@@ -1,0 +1,63 @@
+# Remove Short Content
+
+**Take back your attention.** A browser extension that removes Shorts from YouTube on your computer, and lets you turn off other distractions too.
+
+[Leer en español](README.es.md)
+
+<img src="docs/popup.png" alt="Extension settings: a YouTube section with five switches and Instagram marked as coming soon" width="300">
+
+## What it does
+
+Shorts disappear from the home page, search, channels, the side menu and recommendations. If someone sends you a link to a Short, it opens in the regular player: you can watch that one video, without the endless scroll.
+
+Click the extension icon to choose what to hide. Changes apply immediately.
+
+| Option | Default | Effect |
+|---|---|---|
+| Hide Shorts | On | Hides Shorts and opens their links in the regular player |
+| Hide thumbnails | Off | Hides the images but keeps titles and channels |
+| Hide home feed | Off | Hides the videos on the home page |
+| Hide related videos | Off | Hides the recommendations next to a video |
+| Hide comments | Off | Hides the comments on a video |
+
+## Install
+
+It works in Brave, Chrome, Edge and other Chromium browsers, version 120 or later. It is not in the Chrome Web Store, so you load it by hand:
+
+1. Download this repository with **Code → Download ZIP** and unzip it, or clone it.
+2. Open `brave://extensions`, `chrome://extensions` or `edge://extensions`.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and select the `extension` folder.
+
+Keep the folder where it is, because the browser loads the extension from there.
+
+**To update:** replace the files with the new version, or run `git pull`. Then click the reload button on the extension's card and refresh your YouTube tabs.
+
+## Privacy
+
+The extension collects nothing and has no servers. It only has access to `www.youtube.com`, and your settings stay in your browser.
+
+## Limitations
+
+- A Short is whatever YouTube labels as one. Regular videos that happen to be brief still appear.
+- YouTube changes its pages often, so something may reappear in a list. If that happens, please [open an issue](https://github.com/nulfeis/remove-short-content/issues).
+- It covers the desktop site only, not the mobile site or the apps.
+
+## Roadmap
+
+- Instagram: hide Reels and stories.
+
+## Development
+
+There are no dependencies and no build step. Options are defined in `extension/src/platforms.js`, and the popup is generated from that list.
+
+```bash
+npm test          # Unit tests
+npm run test:e2e  # Checks live YouTube in a temporary browser profile
+```
+
+The live check uses `brave` by default. Set `BROWSER_BIN` to use another Chromium browser, and `HEADED=1` to see the window. It depends on what YouTube serves, so an occasional failure may not be a bug.
+
+## License
+
+[MIT](LICENSE)
