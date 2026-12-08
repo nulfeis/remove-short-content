@@ -11,7 +11,7 @@ html:not([data-rsc-shorts='off']) :is(
   ytd-grid-video-renderer:has(a#thumbnail[href^='/shorts/']),
   ytd-compact-video-renderer:has(a#thumbnail[href^='/shorts/']),
   ytd-guide-entry-renderer:has(a[title='Shorts']),
-  ytd-mini-guide-entry-renderer[aria-label='Shorts'],
+  ytd-mini-guide-entry-renderer:has(a[title='Shorts']),
   yt-tab-shape[tab-title='Shorts'],
   [data-rsc-shorts-chip]
 ) {
