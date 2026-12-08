@@ -46,6 +46,9 @@ canales (incluida su pestaña), menú lateral y recomendados.
 - Con la opción desactivada, los Shorts funcionan como en YouTube sin extensión.
 - Los cambios se aplican con un clic, sin confirmación, y llegan a las pestañas
   de YouTube abiertas sin recargarlas.
+- El popup muestra cuántas opciones están ocultas. Es claro por defecto y el
+  engranaje permite activar el modo oscuro, que se recuerda. El naranja indica
+  siempre "oculto".
 - Instagram aparece en el popup como "próximamente", sin interruptores.
 
 ## Arquitectura

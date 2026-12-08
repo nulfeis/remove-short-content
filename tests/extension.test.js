@@ -13,6 +13,8 @@ test('every file named in the manifest exists', () => {
   const files = [
     m.background.service_worker,
     m.action.default_popup,
+    ...Object.values(m.icons),
+    ...Object.values(m.action.default_icon),
     ...m.content_scripts.flatMap((c) => [...c.js, ...(c.css ?? [])]),
     ...m.declarative_net_request.rule_resources.map((r) => r.path),
   ];
@@ -23,6 +25,12 @@ test('the extension only has access to YouTube', () => {
   const m = json('manifest.json');
   assert.deepEqual(m.host_permissions, ['https://www.youtube.com/*']);
   assert.deepEqual(m.permissions.toSorted(), ['declarativeNetRequestWithHostAccess', 'storage']);
+});
+
+test('the popup loads nothing from the internet', () => {
+  for (const file of ['popup.html', 'popup.css', 'popup.js', 'theme.js']) {
+    assert.doesNotMatch(readFileSync(path(`popup/${file}`), 'utf8'), /https?:\/\//, file);
+  }
 });
 
 test('the redirect rule finds the same video ID as the scripts', () => {
@@ -59,8 +67,10 @@ test('both languages translate every text', () => {
   const en = json('_locales/en/messages.json');
   const es = json('_locales/es/messages.json');
   assert.deepEqual(Object.keys(en).toSorted(), Object.keys(es).toSorted());
-  const used = RSC.platforms.flatMap((p) => [p.nameKey, ...p.options.map((o) => o.labelKey)]);
-  for (const key of [...used, 'comingSoon', 'extensionName', 'extensionDescription']) {
+  const used = RSC.platforms.flatMap((p) => [p.nameKey, ...p.options.flatMap((o) => [o.labelKey, o.noteKey])]);
+  const popup = readFileSync(path('popup/popup.js'), 'utf8');
+  for (const [, key] of popup.matchAll(/\btext\('(\w+)'/g)) used.push(key);
+  for (const key of [...used, 'extensionName', 'extensionDescription']) {
     assert.ok(en[key]?.message && es[key]?.message, key);
   }
 });

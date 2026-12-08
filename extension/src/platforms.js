@@ -6,11 +6,11 @@ RSC.platforms = [
     id: 'youtube',
     nameKey: 'platformYoutube',
     options: [
-      { key: 'youtube.shorts', labelKey: 'youtubeShorts', default: true },
-      { key: 'youtube.thumbnails', labelKey: 'youtubeThumbnails', default: false },
-      { key: 'youtube.homeFeed', labelKey: 'youtubeHomeFeed', default: false },
-      { key: 'youtube.related', labelKey: 'youtubeRelated', default: false },
-      { key: 'youtube.comments', labelKey: 'youtubeComments', default: false },
+      { key: 'youtube.shorts', labelKey: 'youtubeShorts', noteKey: 'youtubeShortsNote', default: true },
+      { key: 'youtube.thumbnails', labelKey: 'youtubeThumbnails', noteKey: 'youtubeThumbnailsNote', default: false },
+      { key: 'youtube.homeFeed', labelKey: 'youtubeHomeFeed', noteKey: 'youtubeHomeFeedNote', default: false },
+      { key: 'youtube.related', labelKey: 'youtubeRelated', noteKey: 'youtubeRelatedNote', default: false },
+      { key: 'youtube.comments', labelKey: 'youtubeComments', noteKey: 'youtubeCommentsNote', default: false },
     ],
   },
   // A platform without options is shown as "coming soon".

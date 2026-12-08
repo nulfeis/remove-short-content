@@ -8,5 +8,15 @@
   "youtubeThumbnails": { "message": "Ocultar miniaturas" },
   "youtubeHomeFeed": { "message": "Ocultar feed de inicio" },
   "youtubeRelated": { "message": "Ocultar recomendados" },
-  "youtubeComments": { "message": "Ocultar comentarios" }
+  "youtubeComments": { "message": "Ocultar comentarios" },
+  "summary": { "message": "de $1 ocultos" },
+  "allHiddenLead": { "message": "Todo" },
+  "allHiddenRest": { "message": "en calma" },
+  "settings": { "message": "Configuración" },
+  "darkMode": { "message": "Modo oscuro" },
+  "youtubeShortsNote": { "message": "Sus enlaces abren el video normal" },
+  "youtubeThumbnailsNote": { "message": "Elige por el título, no por la imagen" },
+  "youtubeHomeFeedNote": { "message": "Entra a buscar, no a mirar" },
+  "youtubeRelatedNote": { "message": "Termina un video sin saltar a otro" },
+  "youtubeCommentsNote": { "message": "Quédate solo con el video" }
 }

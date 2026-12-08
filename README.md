@@ -1,16 +1,18 @@
+<img src="extension/icons/128.png" alt="" width="64">
+
 # Remove Short Content
 
 **Take back your attention.** A browser extension that removes Shorts from YouTube on your computer, and lets you turn off other distractions too.
 
 [Leer en español](README.es.md)
 
-<img src="docs/popup.png" alt="Extension settings: a YouTube section with five switches and Instagram marked as coming soon" width="300">
+<img src="docs/popup-light.png" alt="Extension popup in light mode: 1 of 5 hidden, with a switch for each YouTube option" width="300"> <img src="docs/popup-dark.png" alt="The same popup in dark mode" width="300">
 
 ## What it does
 
 Shorts disappear from the home page, search, channels, the side menu and recommendations. If someone sends you a link to a Short, it opens in the regular player: you can watch that one video, without the endless scroll.
 
-Click the extension icon to choose what to hide. Changes apply immediately.
+Click the extension icon to choose what to hide. Changes apply immediately. The gear has a dark mode.
 
 | Option | Default | Effect |
 |---|---|---|
@@ -60,4 +62,4 @@ The live check uses `brave` by default. Set `BROWSER_BIN` to use another Chromiu
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The popup includes the [Figtree](https://github.com/erikdkennedy/figtree) font, under the [SIL Open Font License](extension/fonts/OFL.txt).

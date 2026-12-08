@@ -95,7 +95,7 @@ async function launch() {
 
   const { id } = await send('Extensions.loadUnpacked', { path: extensionPath });
   const popup = await open(`chrome-extension://${id}/popup/popup.html`);
-  await popup.until(`document.querySelector('input')`);
+  await popup.until(`document.querySelector('#platforms input')`);
   return {
     open,
     popup,
@@ -128,8 +128,19 @@ async function expectPlayer(page, name, link) {
   check(name, ok, ok ? '' : `${link} ended at ${await page.run(state).catch(String)}`);
 }
 
+const summary = `document.querySelector('#summary').textContent.trim()`;
+const ground = `getComputedStyle(document.body).backgroundColor`;
+
 let browser = await launch();
 try {
+  const { popup } = browser;
+  const light = await popup.run(ground);
+  check('popup counts what is hidden', (await popup.run(summary)) === '1 of 5 hidden', await popup.run(summary));
+  await popup.run(`document.querySelector('#settings-button').click()`);
+  check('the gear opens the settings', await popup.run(`document.querySelector('#settings').matches(':popover-open')`));
+  await popup.run(`document.querySelector('#dark').click()`);
+  check('dark mode applies', await popup.until(`${ground} !== '${light}'`, 3000));
+
   const search = await browser.open(SEARCH);
   await expectHidden(search, 'search results', SHORT);
   await expectHidden(search, 'search filter', CHIP);
@@ -209,9 +220,13 @@ try {
   await browser.close();
   browser = await launch();
   const state = await browser.popup.run(
-    `[...document.querySelectorAll('input:checked')].map((i) => i.name).join()`,
+    `[...document.querySelectorAll('#platforms input:checked')].map((i) => i.name).join()`,
   );
   check('settings survive a restart', state === 'youtube.shorts,youtube.comments', state);
+  check('the counter survives a restart', (await browser.popup.run(summary)) === '2 of 5 hidden');
+  check('dark mode survives a restart', (await browser.popup.run(ground)) !== light);
+  for (const key of ['youtube.thumbnails', 'youtube.homeFeed', 'youtube.related']) await browser.toggle(key);
+  check('popup says when everything is hidden', await browser.popup.until(`${summary} === 'All quiet'`, 3000));
 } finally {
   await browser.close();
   await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });

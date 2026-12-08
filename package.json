@@ -1,6 +1,6 @@
 {
   "name": "remove-short-content",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Browser extension that removes short-form content from YouTube",
   "license": "MIT",

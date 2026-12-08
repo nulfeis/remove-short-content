@@ -1,16 +1,18 @@
+<img src="extension/icons/128.png" alt="" width="64">
+
 # Remove Short Content
 
 **Recupera tu atención.** Una extensión de navegador que elimina los Shorts de YouTube en tu computador y te permite apagar otras distracciones.
 
 [Read in English](README.md)
 
-<img src="docs/popup.png" alt="Ajustes de la extensión: una sección de YouTube con cinco interruptores e Instagram marcado como próximamente" width="300">
+<img src="docs/popup-light.png" alt="Popup de la extensión en modo claro: 1 de 5 ocultos, con un interruptor para cada opción de YouTube" width="300"> <img src="docs/popup-dark.png" alt="El mismo popup en modo oscuro" width="300">
 
 ## Qué hace
 
 Los Shorts desaparecen del inicio, la búsqueda, los canales, el menú lateral y las recomendaciones. Si alguien te envía un enlace a un Short, se abre en el reproductor normal: puedes ver ese video, sin el scroll infinito.
 
-Haz clic en el ícono de la extensión para elegir qué ocultar. Los cambios se aplican al instante.
+Haz clic en el ícono de la extensión para elegir qué ocultar. Los cambios se aplican al instante. En el engranaje puedes activar el modo oscuro.
 
 | Opción | Por defecto | Efecto |
 |---|---|---|
@@ -60,4 +62,4 @@ La comprobación real usa `brave` por defecto. Define `BROWSER_BIN` para usar ot
 
 ## Licencia
 
-[MIT](LICENSE)
+[MIT](LICENSE). El popup incluye la tipografía [Figtree](https://github.com/erikdkennedy/figtree), bajo la [SIL Open Font License](extension/fonts/OFL.txt).
