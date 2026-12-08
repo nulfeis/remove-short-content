@@ -1,0 +1,12 @@
+{
+  "name": "remove-short-content",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser extension that removes short-form content from YouTube",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node tests/e2e/youtube.mjs"
+  }
+}
