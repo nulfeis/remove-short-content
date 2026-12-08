@@ -8,13 +8,13 @@
 
 **YouTube, before**
 
-<img src="docs/youtube-before-en.jpg" alt="YouTube home page with large thumbnails and a row of Shorts">
+<img src="docs/youtube-before.jpg" alt="YouTube home page with large thumbnails and a row of Shorts">
 
 **YouTube, after**
 
-<img src="docs/youtube-after-en.jpg" alt="The same page with the extension: no Shorts, and the videos are a list with channel, title and duration">
+<img src="docs/youtube-after.jpg" alt="The same page with the extension: no Shorts, and the videos are a list with channel, title and duration">
 
-*Real screenshots of the same YouTube page, signed out. The second one has "Hide Shorts" and "Hide thumbnails" turned on.*
+*Real screenshots of the same YouTube page, in Spanish and signed out. The second one has "Hide Shorts" and "Hide thumbnails" turned on.*
 
 | Instagram, before | Instagram, after |
 |---|---|

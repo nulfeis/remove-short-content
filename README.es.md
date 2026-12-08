@@ -8,11 +8,11 @@
 
 **YouTube, antes**
 
-<img src="docs/youtube-before-es.jpg" alt="Inicio de YouTube con miniaturas grandes y una fila de Shorts">
+<img src="docs/youtube-before.jpg" alt="Inicio de YouTube con miniaturas grandes y una fila de Shorts">
 
 **YouTube, después**
 
-<img src="docs/youtube-after-es.jpg" alt="La misma página con la extensión: sin Shorts y con los videos en una lista con canal, título y duración">
+<img src="docs/youtube-after.jpg" alt="La misma página con la extensión: sin Shorts y con los videos en una lista con canal, título y duración">
 
 *Capturas reales de la misma página de YouTube, sin iniciar sesión. La segunda tiene activadas "Ocultar Shorts" y "Ocultar miniaturas".*
 
