@@ -6,13 +6,17 @@
 
 [Read in English](README.md)
 
-<img src="docs/popup-light.png" alt="Popup de la extensión en modo claro: 1 de 5 ocultos, con un interruptor para cada opción de YouTube" width="300"> <img src="docs/popup-dark.png" alt="El mismo popup en modo oscuro" width="300">
+<img src="docs/before-after-es.png" alt="Ilustración. Antes: videos con miniaturas grandes y una fila de Shorts. Después: una lista simple con canal, título y duración">
+
+*Ilustración con videos inventados, ocultando Shorts y miniaturas.*
 
 ## Qué hace
 
 Los Shorts desaparecen del inicio, la búsqueda, los canales, el menú lateral y las recomendaciones. Si alguien te envía un enlace a un Short, se abre en el reproductor normal: puedes ver ese video, sin el scroll infinito.
 
 Haz clic en el ícono de la extensión para elegir qué ocultar. Los cambios se aplican al instante. En el engranaje puedes activar el modo oscuro y elegir el idioma, español o inglés.
+
+<img src="docs/popup-light-es.png" alt="Popup de la extensión en modo claro: 1 de 5 ocultos, con un interruptor para cada opción de YouTube" width="300"> <img src="docs/popup-dark-es.png" alt="El mismo popup en modo oscuro" width="300">
 
 | Opción | Por defecto | Efecto |
 |---|---|---|

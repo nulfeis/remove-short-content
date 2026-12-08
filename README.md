@@ -6,13 +6,17 @@
 
 [Leer en español](README.es.md)
 
-<img src="docs/popup-light.png" alt="Extension popup in light mode: 1 of 5 hidden, with a switch for each YouTube option" width="300"> <img src="docs/popup-dark.png" alt="The same popup in dark mode" width="300">
+<img src="docs/before-after-en.png" alt="Illustration. Before: videos with large thumbnails and a row of Shorts. After: a simple list with channel, title and duration">
+
+*Illustration with made-up videos, hiding Shorts and thumbnails.*
 
 ## What it does
 
 Shorts disappear from the home page, search, channels, the side menu and recommendations. If someone sends you a link to a Short, it opens in the regular player: you can watch that one video, without the endless scroll.
 
 Click the extension icon to choose what to hide. Changes apply immediately. The gear has dark mode and the language, English or Spanish.
+
+<img src="docs/popup-light-en.png" alt="Extension popup in light mode: 1 of 5 hidden, with a switch for each YouTube option" width="300"> <img src="docs/popup-dark-en.png" alt="The same popup in dark mode" width="300">
 
 | Option | Default | Effect |
 |---|---|---|
