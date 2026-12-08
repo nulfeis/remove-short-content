@@ -6,9 +6,15 @@
 
 [Read in English](README.md)
 
-<img src="docs/before-after-es.png" alt="Ilustración. Antes: videos con miniaturas grandes y una fila de Shorts. Después: una lista simple con canal, título y duración">
+**Antes**
 
-*Ilustración con videos inventados, ocultando Shorts y miniaturas.*
+<img src="docs/youtube-before-es.jpg" alt="Inicio de YouTube con miniaturas grandes y una fila de Shorts">
+
+**Después**
+
+<img src="docs/youtube-after-es.jpg" alt="La misma página con la extensión: sin Shorts y con los videos en una lista con canal, título y duración">
+
+*Capturas reales de la misma página de YouTube, sin iniciar sesión. La segunda tiene activadas "Ocultar Shorts" y "Ocultar miniaturas".*
 
 ## Qué hace
 

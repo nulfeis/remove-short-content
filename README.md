@@ -6,9 +6,15 @@
 
 [Leer en español](README.es.md)
 
-<img src="docs/before-after-en.png" alt="Illustration. Before: videos with large thumbnails and a row of Shorts. After: a simple list with channel, title and duration">
+**Before**
 
-*Illustration with made-up videos, hiding Shorts and thumbnails.*
+<img src="docs/youtube-before-en.jpg" alt="YouTube home page with large thumbnails and a row of Shorts">
+
+**After**
+
+<img src="docs/youtube-after-en.jpg" alt="The same page with the extension: no Shorts, and the videos are a list with channel, title and duration">
+
+*Real screenshots of the same YouTube page, signed out. The second one has "Hide Shorts" and "Hide thumbnails" turned on.*
 
 ## What it does
 
