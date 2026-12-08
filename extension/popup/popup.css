@@ -10,8 +10,6 @@
   --ink: #1b1d1e;
   --muted: #4b5153;
   --header: #1b1d1e;
-  --footer: #cfd3d4;
-  --footer-ink: #33383a;
   --card: #ffffff;
   --edge: #cfd3d4;
   --switch-off: #7c8385;
@@ -24,8 +22,6 @@
   --ink: #eceeee;
   --muted: #a9afb1;
   --header: #0b0c0d;
-  --footer: #222527;
-  --footer-ink: #a9afb1;
   --card: #222527;
   --edge: #42484a;
   --switch-off: #5f6668;
@@ -165,18 +161,6 @@ details[open] > summary::after {
   display: block;
   margin-top: 1px;
   color: var(--muted);
-}
-
-.upcoming {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 46px;
-  margin-top: 8px;
-  padding: 0 20px;
-  background: var(--footer);
-  color: var(--footer-ink);
-  font-weight: 600;
 }
 
 input {

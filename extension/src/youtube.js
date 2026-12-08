@@ -1,5 +1,4 @@
 (() => {
-  const PREFIX = 'youtube.';
   const OPEN_TIMEOUT_MS = 8000;
   let settings = null; // Unknown until storage answers.
   let routerReady = false;
@@ -22,20 +21,10 @@
     if (videoId) openVideo(videoId);
   }
 
-  // youtube.homeFeed -> <html data-rsc-home-feed="on|off">, which youtube.css reads.
-  function apply() {
-    for (const [key, enabled] of Object.entries(settings)) {
-      if (!key.startsWith(PREFIX)) continue;
-      const name = key.slice(PREFIX.length);
-      const dataKey = `rsc${name[0].toUpperCase()}${name.slice(1)}`;
-      document.documentElement.dataset[dataKey] = enabled ? 'on' : 'off';
-    }
-    leaveShort();
-  }
-
   async function refresh() {
     settings = await RSC.loadSettings(chrome.storage.local);
-    apply();
+    RSC.applySettings('youtube.', settings);
+    leaveShort();
   }
 
   // The search filter has no attribute that identifies it, only its text.

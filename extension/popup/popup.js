@@ -59,14 +59,17 @@ function optionRow({ key, labelKey, noteKey }, enabled) {
   return element('label', { className: 'option' }, description, input);
 }
 
-function platformSection({ nameKey, options }, settings) {
-  if (options.length === 0) {
-    const soon = translated('small', 'comingSoon');
-    return element('section', { className: 'upcoming' }, translated('span', nameKey), soon);
-  }
+// The platform of the current tab, or the first one. The address of a tab is
+// only given for the sites the extension has access to.
+async function currentPlatform() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true }).catch(() => []);
+  return RSC.platforms.find(({ origin }) => tab?.url?.startsWith(`${origin}/`)) ?? RSC.platforms[0];
+}
+
+function platformSection({ nameKey, options }, settings, open) {
   return element(
     'details',
-    { open: true },
+    { name: 'platform', open }, // One open at a time fits without scrolling.
     translated('summary', nameKey),
     ...options.map((option) => optionRow(option, settings[option.key])),
   );
@@ -88,7 +91,13 @@ $('#english').addEventListener('change', async ({ target }) => {
   updateTexts();
 });
 
-Promise.all([RSC.loadSettings(chrome.storage.local), loadLanguage(language)]).then(([settings]) => {
-  $('#platforms').append(...RSC.platforms.map((platform) => platformSection(platform, settings)));
+Promise.all([
+  RSC.loadSettings(chrome.storage.local),
+  currentPlatform(),
+  loadLanguage(language),
+]).then(([settings, current]) => {
+  $('#platforms').append(
+    ...RSC.platforms.map((platform) => platformSection(platform, settings, platform === current)),
+  );
   updateTexts();
 });

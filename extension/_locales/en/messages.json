@@ -1,7 +1,6 @@
 {
   "extensionName": { "message": "Remove Short Content" },
-  "extensionDescription": { "message": "Take back your attention: removes Shorts and other distractions from YouTube." },
-  "comingSoon": { "message": "Coming soon" },
+  "extensionDescription": { "message": "Take back your attention: removes Shorts and other distractions from YouTube and Instagram." },
   "platformYoutube": { "message": "YouTube" },
   "platformInstagram": { "message": "Instagram" },
   "youtubeShorts": { "message": "Hide Shorts" },
@@ -18,5 +17,13 @@
   "youtubeThumbnailsNote": { "message": "Choose by title, not by image" },
   "youtubeHomeFeedNote": { "message": "Come to search, not to browse" },
   "youtubeRelatedNote": { "message": "Finish a video without jumping on" },
-  "youtubeCommentsNote": { "message": "Stay with just the video" }
+  "youtubeCommentsNote": { "message": "Stay with just the video" },
+  "instagramReels": { "message": "Hide Reels" },
+  "instagramReelsNote": { "message": "A single reel opens without the feed" },
+  "instagramStories": { "message": "Hide stories" },
+  "instagramStoriesNote": { "message": "Removes the bar at the top of home" },
+  "instagramHomeFeed": { "message": "Hide home feed" },
+  "instagramHomeFeedNote": { "message": "No posts and no suggestions" },
+  "instagramExplore": { "message": "Hide Explore" },
+  "instagramExploreNote": { "message": "Leaves only the search box" }
 }

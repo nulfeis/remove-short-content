@@ -1,7 +1,6 @@
 {
   "extensionName": { "message": "Remove Short Content" },
-  "extensionDescription": { "message": "Recupera tu atención: elimina los Shorts y otras distracciones de YouTube." },
-  "comingSoon": { "message": "Próximamente" },
+  "extensionDescription": { "message": "Recupera tu atención: elimina los Shorts y otras distracciones de YouTube e Instagram." },
   "platformYoutube": { "message": "YouTube" },
   "platformInstagram": { "message": "Instagram" },
   "youtubeShorts": { "message": "Ocultar Shorts" },
@@ -18,5 +17,13 @@
   "youtubeThumbnailsNote": { "message": "Elige por el título, no por la imagen" },
   "youtubeHomeFeedNote": { "message": "Entra a buscar, no a mirar" },
   "youtubeRelatedNote": { "message": "Termina un video sin saltar a otro" },
-  "youtubeCommentsNote": { "message": "Quédate solo con el video" }
+  "youtubeCommentsNote": { "message": "Quédate solo con el video" },
+  "instagramReels": { "message": "Ocultar Reels" },
+  "instagramReelsNote": { "message": "Un reel suelto se abre sin el feed" },
+  "instagramStories": { "message": "Ocultar historias" },
+  "instagramStoriesNote": { "message": "Quita la barra de arriba del inicio" },
+  "instagramHomeFeed": { "message": "Ocultar feed de inicio" },
+  "instagramHomeFeedNote": { "message": "Sin publicaciones ni sugerencias" },
+  "instagramExplore": { "message": "Ocultar Explorar" },
+  "instagramExploreNote": { "message": "Deja solo el buscador" }
 }

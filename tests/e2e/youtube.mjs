@@ -1,126 +1,10 @@
-// Loads the extension in a temporary browser profile and checks live YouTube.
+// Checks live YouTube and the popup.
 // Usage: BROWSER_BIN=chromium npm run test:e2e (HEADED=1 shows the window)
-import { spawn } from 'node:child_process';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const extensionPath = fileURLToPath(new URL('../../extension', import.meta.url));
-const profile = await mkdtemp(join(tmpdir(), 'rsc-e2e-'));
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-let failures = 0;
-
-function check(name, ok, detail = '') {
-  if (!ok) failures += 1;
-  console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok || !detail ? '' : ` (${detail})`}`);
-}
-
-async function launch() {
-  const browser = spawn(
-    process.env.BROWSER_BIN ?? 'brave',
-    [
-      ...(process.env.HEADED ? [] : ['--headless=new']),
-      '--no-first-run', '--mute-audio', '--lang=en-US', '--window-size=1400,1400',
-      '--remote-debugging-pipe', '--enable-unsafe-extension-debugging',
-      `--user-data-dir=${profile}`, 'about:blank',
-    ],
-    { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] },
-  );
-  const waiting = new Map();
-  const exited = new Promise((resolve) => {
-    browser.once('exit', (code, signal) => {
-      for (const settle of waiting.values()) {
-        settle({ error: { message: `browser exited (${signal ?? code})` } });
-      }
-      resolve();
-    });
-  });
-  // Closing the browser resets its pipes; the exit handler reports real failures.
-  for (const pipe of [browser.stdio[3], browser.stdio[4]]) pipe.on('error', () => {});
-  let nextId = 0;
-  let buffer = '';
-  browser.stdio[4].setEncoding('utf8').on('data', (chunk) => {
-    const messages = (buffer + chunk).split('\0');
-    buffer = messages.pop();
-    for (const raw of messages) {
-      const message = JSON.parse(raw);
-      waiting.get(message.id)?.(message);
-      waiting.delete(message.id);
-    }
-  });
-  const send = (method, params = {}, sessionId) =>
-    new Promise((resolve, reject) => {
-      const id = ++nextId;
-      const timer = setTimeout(() => reject(new Error(`${method} timed out`)), 30_000);
-      waiting.set(id, ({ result, error }) => {
-        clearTimeout(timer);
-        if (error) reject(new Error(`${method}: ${error.message}`));
-        else resolve(result);
-      });
-      browser.stdio[3].write(`${JSON.stringify({ id, method, params, sessionId })}\0`);
-    });
-
-  async function open(url, width = 1400) {
-    const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
-    const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
-    const page = {
-      goto: (to) => send('Page.navigate', { url: to }, sessionId),
-      async run(expression) {
-        const { result, exceptionDetails } = await send(
-          'Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, sessionId,
-        );
-        if (exceptionDetails) throw new Error(exceptionDetails.exception?.description);
-        return result.value;
-      },
-      async until(expression, ms = 20_000) {
-        for (const end = Date.now() + ms; Date.now() < end; await sleep(250)) {
-          if (await page.run(expression).catch(() => false)) return true;
-        }
-        return false;
-      },
-      async screenshot(file) {
-        const { data } = await send('Page.captureScreenshot', {}, sessionId);
-        await writeFile(file, data, 'base64');
-      },
-    };
-    // YouTube picks its layout by width, so do not depend on the real window.
-    await send(
-      'Emulation.setDeviceMetricsOverride',
-      { width, height: 1000, deviceScaleFactor: 1, mobile: false }, sessionId,
-    );
-    await page.goto(url);
-    return page;
-  }
-
-  const { id } = await send('Extensions.loadUnpacked', { path: extensionPath });
-  const popup = await open(`chrome-extension://${id}/popup/popup.html`);
-  await popup.until(`document.querySelector('#platforms input')`);
-  return {
-    open,
-    popup,
-    toggle: (key) => popup.run(`document.querySelector('input[name="${key}"]').click()`),
-    async close() {
-      await send('Browser.close').catch(() => {});
-      await exited;
-    },
-  };
-}
-
-const count = (selector) => `document.querySelectorAll(${JSON.stringify(selector)}).length`;
-const visible = (selector) =>
-  `[...document.querySelectorAll(${JSON.stringify(selector)})]` +
-  `.filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.getClientRects().length).length`;
+import { check, count, expectHidden, finish, launch, sleep, visible } from './browser.mjs';
 
 const SHORT = 'a[href^="/shorts/"]:not([href="/shorts/"])'; // Videos, not the menu link.
 const CHIP = '[data-rsc-shorts-chip]';
 const SEARCH = 'https://www.youtube.com/results?search_query=cooking+shorts';
-
-async function expectHidden(page, name, selector) {
-  const found = await page.until(`${count(selector)} > 0`);
-  check(`${name}: present in the page`, found, 'not served, nothing to verify');
-  check(`${name}: hidden`, await page.until(`${visible(selector)} === 0`, 3000));
-}
 
 async function expectPlayer(page, name, link) {
   const ok = await page.until(`location.pathname === '/watch'`);
@@ -135,13 +19,13 @@ let browser = await launch();
 try {
   const { popup } = browser;
   const light = await popup.run(ground);
-  check('popup counts what is hidden', (await popup.run(summary)) === '1 of 5 hidden', await popup.run(summary));
+  check('popup counts what is hidden', (await popup.run(summary)) === '2 of 9 hidden', await popup.run(summary));
   await popup.run(`document.querySelector('#settings-button').click()`);
   check('the gear opens the settings', await popup.run(`document.querySelector('#settings').matches(':popover-open')`));
   await popup.run(`document.querySelector('#dark').click()`);
   check('dark mode applies', await popup.until(`${ground} !== '${light}'`, 3000));
   await popup.run(`document.querySelector('#english').click()`);
-  check('the popup changes to Spanish', await popup.until(`${summary} === '1 de 5 ocultos'`, 3000));
+  check('the popup changes to Spanish', await popup.until(`${summary} === '2 de 9 ocultos'`, 3000));
 
   const search = await browser.open(SEARCH);
   await expectHidden(search, 'search results', SHORT);
@@ -238,17 +122,14 @@ try {
   const state = await browser.popup.run(
     `[...document.querySelectorAll('#platforms input:checked')].map((i) => i.name).join()`,
   );
-  check('settings survive a restart', state === 'youtube.shorts,youtube.comments', state);
-  check('the counter survives a restart', (await browser.popup.run(summary)) === '2 de 5 ocultos');
+  check('settings survive a restart', state === 'youtube.shorts,youtube.comments,instagram.reels', state);
+  check('the counter survives a restart', (await browser.popup.run(summary)) === '3 de 9 ocultos');
   check('the language survives a restart', (await browser.popup.run(`document.documentElement.lang`)) === 'es');
   await browser.popup.run(`document.querySelector('#english').click()`);
   check('dark mode survives a restart', (await browser.popup.run(ground)) !== light);
-  for (const key of ['youtube.thumbnails', 'youtube.homeFeed', 'youtube.related']) await browser.toggle(key);
+  for (const key of ['youtube.thumbnails', 'youtube.homeFeed', 'youtube.related', 'instagram.stories', 'instagram.homeFeed', 'instagram.explore']) await browser.toggle(key);
   check('popup says when everything is hidden', await browser.popup.until(`${summary} === 'All quiet'`, 3000));
 } finally {
   await browser.close();
-  await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  await finish();
 }
-
-console.log(failures ? `\n${failures} checks failed` : '\nAll checks passed');
-process.exitCode = failures ? 1 : 0;

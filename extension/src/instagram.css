@@ -1,0 +1,43 @@
+/* Reels are hidden unless turned off, so they never flash while settings load. */
+html:not([data-rsc-reels='off']) {
+  /* Side menu and profile tab. */
+  a[href='/reels/'],
+  [role='tablist'] a[href$='/reels/'],
+  /* Home feed. A photo with music links to /reels/audio/, so that does not count. */
+  article:has(a[href^='/reels/']:not([href^='/reels/audio/'])) {
+    display: none !important;
+  }
+
+  /* Grids: Explore links reels like photos, but only reels play there. Profiles
+     use /user/reel/ID/. Moving the cell to the end of its row and removing its
+     height keeps the rest aligned and Instagram's own row count intact. */
+  main div[style*='gridTemplateColumns'] > div:has(a[href*='/p/'] :is(video, svg[aria-label='Reel'])),
+  main div:has(> a[href*='/reel/']:not([href^='/reel/']) img) {
+    order: 1;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+  }
+}
+
+html[data-rsc-stories='on'] [data-pagelet='story_tray'] {
+  display: none !important;
+}
+
+/* The whole feed goes, with its loader, so Instagram does not keep fetching posts.
+   The stories bar above it has its own option. */
+html[data-rsc-home-feed='on'][data-rsc-page='home'] main {
+  div:has(> [data-pagelet='story_tray']) ~ div,
+  article,
+  div:has(> div > a[href^='/explore/people/']) {
+    display: none !important;
+  }
+}
+
+/* The grid and its loader. Below about 770px the search box moves to another
+   block, so this looks for the grid itself and not for what is around the box. */
+html[data-rsc-explore='on'][data-rsc-page='explore'] main
+  div:has(> div > div > div[style*='gridTemplateColumns']) {
+  display: none !important;
+}

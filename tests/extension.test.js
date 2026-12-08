@@ -21,9 +21,12 @@ test('every file named in the manifest exists', () => {
   for (const file of files) assert.ok(existsSync(path(file)), file);
 });
 
-test('the extension only has access to YouTube', () => {
+test('the extension only has access to YouTube and Instagram', () => {
   const m = json('manifest.json');
-  assert.deepEqual(m.host_permissions, ['https://www.youtube.com/*']);
+  const sites = RSC.platforms.map((p) => `${p.origin}/*`);
+  assert.deepEqual(sites, ['https://www.youtube.com/*', 'https://www.instagram.com/*']);
+  assert.deepEqual(m.host_permissions, sites);
+  assert.deepEqual([...new Set(m.content_scripts.flatMap((c) => c.matches))], sites);
   assert.deepEqual(m.permissions.toSorted(), ['declarativeNetRequestWithHostAccess', 'storage']);
 });
 
