@@ -30,7 +30,7 @@ En Instagram, los Reels desaparecen del inicio, Explorar, los perfiles y el men�
 
 Haz clic en el ícono de la extensión para elegir qué ocultar. Los cambios se aplican al instante. En el engranaje puedes activar el modo oscuro y elegir el idioma, español o inglés.
 
-<img src="docs/popup-light-es.png" alt="Popup de la extensión en modo claro: 2 de 9 ocultos, con un interruptor para cada opción de YouTube" width="300"> <img src="docs/popup-dark-es.png" alt="Las opciones de Instagram, en modo oscuro" width="300">
+<img src="docs/popup-youtube-es.png" alt="Popup de la extensión con las opciones de YouTube: 2 de 9 ocultos, con un interruptor para cada una" width="300" align="top"> <img src="docs/popup-instagram-es.png" alt="El mismo popup con las opciones de Instagram" width="300" align="top">
 
 **YouTube**
 

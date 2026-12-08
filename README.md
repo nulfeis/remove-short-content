@@ -30,7 +30,7 @@ On Instagram, Reels disappear from the home page, Explore, profiles and the menu
 
 Click the extension icon to choose what to hide. Changes apply immediately. The gear has dark mode and the language, English or Spanish.
 
-<img src="docs/popup-light-en.png" alt="Extension popup in light mode: 2 of 9 hidden, with a switch for each YouTube option" width="300"> <img src="docs/popup-dark-en.png" alt="The Instagram options, in dark mode" width="300">
+<img src="docs/popup-youtube-en.png" alt="Extension popup with the YouTube options: 2 of 9 hidden, with a switch for each one" width="300" align="top"> <img src="docs/popup-instagram-en.png" alt="The same popup with the Instagram options" width="300" align="top">
 
 **YouTube**
 
